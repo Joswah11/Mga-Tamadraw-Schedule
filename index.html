@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tamadraw Boys Sched</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bevan&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0b6b3a;
+    --green-dark:#074f2b;
+    --gold:#f4b93c;
+    --paper:#ffffff;
+    --bg:#f6f5f1;
+    --ink:#1c1c1c;
+    --ink-soft:#6a6a6a;
+    --line:#e7e5df;
+    --free-bg:#e6f4ec;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Work Sans', sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    padding:24px 14px 50px;
+  }
+  .wrap{max-width:640px;margin:0 auto;}
+
+  header{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    justify-content:center;
+    margin-bottom:4px;
+  }
+  .badge{width:56px;height:56px;flex-shrink:0;}
+  h1{
+    font-family:'Bevan', serif;
+    font-size:34px;
+    letter-spacing:0.5px;
+    margin:0;
+    color:var(--green-dark);
+    line-height:1;
+  }
+  .subtitle{
+    text-align:center;
+    font-family:'Space Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:6px 0 22px;
+  }
+
+  .legend{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    margin-bottom:18px;
+    flex-wrap:wrap;
+  }
+  .legend span{
+    font-size:13px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .dot{width:10px;height:10px;border-radius:50%;}
+  .dot.royce{background:#4286d3;}
+  .dot.dwayne{background:#7a4fd6;}
+  .dot.mark{background:#cf1c1c;}
+
+  .tabs{
+    display:flex;
+    gap:6px;
+    overflow-x:auto;
+    justify-content:center;
+    margin-bottom:18px;
+    padding-bottom:2px;
+  }
+  .tab{
+    font-family:'Space Mono', monospace;
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+    padding:8px 14px;
+    border-radius:999px;
+    border:1.5px solid var(--line);
+    background:var(--paper);
+    color:var(--ink-soft);
+    cursor:pointer;
+    flex-shrink:0;
+  }
+  .tab.active{
+    background:var(--green);
+    border-color:var(--green);
+    color:#fff;
+  }
+  .free-summary b{color:var(--green-dark);}
+
+  .day-panel{display:none;}
+  .day-panel.active{display:block;}
+
+  .person-block{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px 16px;
+    margin-bottom:12px;
+  }
+  .person-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:10px;
+  }
+  .person-name{
+    font-weight:700;
+    font-size:15px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .free-pill{
+    font-family:'Space Mono', monospace;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+    background:var(--free-bg);
+    color:var(--green-dark);
+    border:1px solid #cfe8da;
+    border-radius:999px;
+    padding:3px 10px;
+  }
+  .busy-pill{
+    font-family:'Space Mono', monospace;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+    background:#fbeeee;
+    color:#a13a3a;
+    border:1px solid #f1d4d4;
+    border-radius:999px;
+    padding:3px 10px;
+  }
+
+  .class-row{
+    display:flex;
+    gap:10px;
+    padding:6px 0;
+    border-top:1px dashed var(--line);
+    font-size:13.5px;
+  }
+  .class-row:first-of-type{border-top:none;}
+  .class-time{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    white-space:nowrap;
+    min-width:100px;
+  }
+  .class-subject{font-weight:500;}
+  .class-meta{color:var(--ink-soft); font-size:12px;}
+
+  .empty-msg{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+
+  footer{
+    text-align:center;
+    font-family:'Space Mono', monospace;
+    font-size:10.5px;
+    color:var(--ink-soft);
+    margin-top:24px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <svg class="badge" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="48" fill="#0b6b3a" stroke="#f4b93c" stroke-width="4"/>
+      <circle cx="50" cy="50" r="38" fill="none" stroke="#f4b93c" stroke-width="1.5"/>
+      <text x="50" y="60" text-anchor="middle" font-family="Bevan, serif" font-size="20" fill="#f4b93c">FEU</text>
+    </svg>
+    <h1>Tamadraw Boys</h1>
+  </header>
+
+  <div class="legend">
+    <span><span class="dot royce"></span>Royce</span>
+    <span><span class="dot dwayne"></span>Dwayne</span>
+    <span><span class="dot mark"></span>Mark</span>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="panels"></div>
+
+  <footer>Tangina niyo miss ko na siya</footer>
+</div>
+<script>
+const DATA = {
+  Monday: {
+    free: "<b>Mamamatay akong nakangiti",
+    royce: [
+      {t:"7:00–8:50", s:"Engineering Mathematics 2", m:"F712"},
+      {t:"9:00–10:50", s:"Specialized English Program", m:"F401"},
+      {t:"1:00–2:50", s:"Engineering Mathematics 1", m:"F401"},
+      {t:"3:00–4:50", s:"Art Appreciation", m:"F401"},
+    ],
+    dwayne: [],
+    mark: [
+      {t:"7:30–10:30", s:"NCM 100 - TFN"},
+      {t:"10:30–1:30", s:"Anatomy and Physiology"},
+      {t:"1:30–4:30", s:"Biochemistry (LAB)"},
+      {t:"4:30–6:00", s:"Biochemistry (LEC)"},
+    ]
+  },
+  Tuesday: {
+    free: "<b>Kapag Ikaw ang nasa aking tabi</b>",
+    royce: [
+      {t:"9:00–10:50", s:"Physical Education I", m:"Online"},
+      {t:"11:00–12:50", s:"Personal & Prof. Effectiveness", m:"Online"},
+      {t:"1:00–2:50", s:"COE0005C", m:"Online"},
+    ],
+    dwayne: [
+      {t:"9:00–10:50", s:"Science, Tech and Society", m:"Online"},
+      {t:"11:00–12:20", s:"Personal & Prof. Effectiveness", m:"Online"},
+      {t:"1:00–3:40", s:"Intro to Computing (LEC)", m:"Online"},
+    ],
+    mark: [
+      {t:"7:30–10:30", s:"Anatomy and Physiology"},
+      {t:"10:30–1:30", s:"Physical Activities"},
+      {t:"1:30–3:00", s:"Art Appreciation"},
+      {t:"3:00–4:30", s:"The Filipino in Contemp. World"},
+    ]
+  },
+  Wednesday: {
+    free: "<b>Mabubuhay akong nagsisisi</b>",
+    royce: [
+      {t:"7:00–10:50", s:"NSTP 1", m:"F1603"},
+    ],
+    dwayne: [
+      {t:"7:00–8:50", s:"Readings in PH History", m:"F505"},
+      {t:"9:00–10:50", s:"PE", m:"F301"},
+      {t:"1:00–3:50", s:"Intro to Computing (LAB)", m:"F1202"},
+    ],
+    mark: []
+  },
+  Thursday: {
+    free: "<b>Kapag 'sang araw hindi Kita mapangiti</b>",
+    royce: [
+      {t:"7:00–8:50", s:"Engineering Mathematics 2", m:"F712"},
+      {t:"9:00–10:50", s:"Specialized English Program", m:"F401"},
+      {t:"1:00–2:50", s:"Engineering Mathematics 1", m:"F401"},
+      {t:"3:00–4:50", s:"Art Appreciation", m:"F401"},
+    ],
+    dwayne: [
+      {t:"1:00–3:50", s:"Computer Programming (LAB)", m:"F1202"},
+    ],
+    mark: [
+      {t:"1:30–4:30", s:"Biochemistry (LAB)"},
+      {t:"4:30–6:00", s:"Biochemistry (LEC)"},
+    ]
+  },
+  Friday: {
+    free: "<b>Kalapastangan ang 'di Ka ibigin",
+    royce: [
+      {t:"9:00–10:50", s:"Physical Education I", m:"Asynch"},
+      {t:"11:00–12:50", s:"Personal & Prof. Effectiveness", m:"Asynch"},
+      {t:"1:00–2:50", s:"COE0005C", m:"Online"},
+    ],
+    dwayne: [
+      {t:"9:00–10:50", s:"Science, Tech and Society", m:"Online"},
+      {t:"11:00–12:20", s:"Personal & Prof. Effectiveness", m:"Online"},
+    ],
+    mark: [
+      {t:"7:30–10:30", s:"Anatomy and Physiology"},
+      {t:"10:30–11:30", s:"Physical Activities"},
+      {t:"1:30–3:00", s:"Art Appreciation"},
+      {t:"3:00–4:30", s:"The Filipino in Contemp. World"},
+    ]
+  },
+  Saturday: {
+    free: "<b>Kalokohan ang 'di Ka isipin",
+    royce: [],
+    dwayne: [
+      {t:"7:00–8:50", s:"Readings in PH History", m:"F505"},
+      {t:"9:00–10:50", s:"PE", m:"F301"},
+    ],
+    mark: []
+  },
+  Sunday: {
+    free: "<b>Kung ang mundo ay biglang gugunawin, Ikaw ang una kong hahanapin",
+    royce: [],
+    dwayne: [],
+    mark: [
+      {t:"8:00–5:00", s:"NSTP 1"},
+    ]
+  }
+};
+
+const DAYS = Object.keys(DATA);
+const tabsEl = document.getElementById('tabs');
+const panelsEl = document.getElementById('panels');
+const jsDay = new Date().getDay();
+const todayName = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][jsDay];
+const startDay = DAYS.includes(todayName) ? todayName : "Monday";
+
+function personHTML(cls, name, entries){
+  const isFree = entries.length === 0;
+  const rows = entries.map(e => `
+    <div class="class-row">
+      <span class="class-time">${e.t}</span>
+      <span class="class-subject">${e.s}${e.m ? ` <span class="class-meta">· ${e.m}</span>` : ""}</span>
+    </div>
+  `).join("");
+  return `
+    <div class="person-block">
+      <div class="person-head">
+        <span class="person-name"><span class="dot ${cls}"></span>${name}</span>
+        ${isFree ? '<span class="free-pill">malaya na siya🥀</span>' : '<span class="busy-pill">classes</span>'}
+      </div>
+      ${isFree ? '<div class="empty-msg">wala talaga akong kwenta🥀</div>' : rows}
+    </div>
+  `;
+}
+
+DAYS.forEach(day => {
+  const isToday = day === todayName;
+  const tab = document.createElement('button');
+  tab.className = 'tab' + (day === startDay ? ' active' : '');
+  tab.textContent = day.slice(0,3);
+  if(isToday){
+    const mark = document.createElement('span');
+    mark.className = 'dot-today';
+    mark.textContent = ' ●';
+    tab.appendChild(mark);
+  }
+  tab.addEventListener('click', () => selectDay(day));
+  tabsEl.appendChild(tab);
+
+  const panel = document.createElement('div');
+  panel.className = 'day-panel' + (day === startDay ? ' active' : '');
+  panel.dataset.day = day;
+  const d = DATA[day];
+  panel.innerHTML = `
+    <div class="free-summary">${d.free}</div>
+    ${personHTML('royce','Royce', d.royce)}
+    ${personHTML('dwayne','Dwayne', d.dwayne)}
+    ${personHTML('mark','Mark', d.mark)}
+  `;
+  panelsEl.appendChild(panel);
+});
+
+function selectDay(day){
+  const tabs = tabsEl.querySelectorAll('.tab');
+  const days = DAYS;
+  tabs.forEach((t, i) => t.classList.toggle('active', days[i] === day));
+  document.querySelectorAll('.day-panel').forEach(p => p.classList.toggle('active', p.dataset.day === day));
+}
+</script>
+</body>
+</html>
